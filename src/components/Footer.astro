@@ -102,7 +102,10 @@ import logoLetrasBlancas from "../assets/Logo_corppaz_letras_blancas.png";
     </div>
     <div class="foot-bottom">
       <span>© 2026 Corppaz — Corporación Todos por la Paz</span>
-      <span>Unión que transforma</span>
+      <!-- <span>Unión que transforma</span> -->
+      <span>
+        Desarrollado por <a href="https://northpearl.co/" target="_blank" rel="noopener" title="North Pearl — Desarrollo de Software, UX/UI y Apps para Startups | Bogotá">North Pearl</a>
+      </span>
     </div>
   </div>
 </footer>
@@ -182,6 +185,17 @@ import logoLetrasBlancas from "../assets/Logo_corppaz_letras_blancas.png";
     padding-top: 28px;
     font-size: 0.8rem;
     color: rgba(255, 255, 255, 0.45);
+  }
+
+  .foot-bottom a {
+    color: rgba(255, 255, 255, 0.45);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color 0.2s;
+  }
+
+  .foot-bottom a:hover {
+    color: var(--secondary);
   }
 
   .foot-social {
