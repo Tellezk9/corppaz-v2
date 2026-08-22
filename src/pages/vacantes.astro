@@ -65,34 +65,39 @@ const contratos = [
     <div class="wrap">
       <div class="vacantes-grid" id="v-grid">
         {
-          vacantesList.map((v: any) => (
-            <div
-              class="v-card-reveal reveal"
-              data-title={v.title.toLowerCase()}
-              data-area={v.area}
-              data-contrato={v.contractType}
-            >
-              <a href={`/vacante-detalle?id=${v.id}`} class="v-card">
-                <h3>{v.title}</h3>
-                <div class="v-loc">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                  >
-                    <path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z" />
-                    <circle cx="12" cy="10" r="2.5" />
-                  </svg>
-                  {v.location}
+          vacantesList
+            .filter((v: any) => v.isActive !== false)
+            .map((v: any) => {
+              const detailHref = v.detailUrl || (v.isV2 ? `/vacante-detalle-v2?id=${v.id}` : `/vacante-detalle?id=${v.id}`);
+              return (
+                <div
+                  class="v-card-reveal reveal"
+                  data-title={v.title.toLowerCase()}
+                  data-area={v.area}
+                  data-contrato={v.contractType}
+                >
+                  <a href={detailHref} class="v-card">
+                    <h3>{v.title}</h3>
+                    <div class="v-loc">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                      >
+                        <path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z" />
+                        <circle cx="12" cy="10" r="2.5" />
+                      </svg>
+                      {v.location}
+                    </div>
+                    <div class="v-foot">
+                      <span class="v-tag">{v.area}</span>
+                      <span class="v-link">Ver detalles →</span>
+                    </div>
+                  </a>
                 </div>
-                <div class="v-foot">
-                  <span class="v-tag">{v.area}</span>
-                  <span class="v-link">Ver detalles →</span>
-                </div>
-              </a>
-            </div>
-          ))
+              );
+            })
         }
       </div>
     </div>
