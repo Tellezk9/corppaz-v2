@@ -97,8 +97,8 @@ export const vacantesList = [
       },
       {
         "actividad": "Recepción de cotizaciones y propuestas técnicas/económicas",
-        "fecha": "28 agosto 2026",
-        "hora": "05:00 pm",
+        "fecha": "02 septiembre 2026",
+        "hora": "10:00 am",
         "lugar": "corporaciontodosporlapaz@gmail.com cesar.carrillogelvez1@un.org"
       },
       {
