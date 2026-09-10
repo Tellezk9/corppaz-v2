@@ -1,9 +1,9 @@
 /* TEAM */
 Agency: North Pearl
-Site: https://northpearl.co
+Site: https://northpearl.co/
 Location: Bogotá, Colombia
 
 /* SITE */
-Last update: 2026/08/10
+Last update: 2026/09/10
 Language: Spanish
-Technology: Astro, React, GSAP, Lenis
+Technology: Astro, GSAP, Lenis
