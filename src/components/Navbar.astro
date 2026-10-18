@@ -12,6 +12,8 @@ import { Image } from "astro:assets";
         alt="CORPPAZ"
         height={36}
         class="navbar__logo-img"
+        loading="eager"
+        fetchpriority="high"
       />
     </a>
 
@@ -158,12 +160,28 @@ import { Image } from "astro:assets";
   .navbar {
     position: fixed;
     top: var(--space-lg);
-    left: 50%;
-    transform: translateX(-50%);
+    /* Centrado sin transform para no chocar con las animaciones de GSAP */
+    left: 0;
+    right: 0;
+    margin-inline: auto;
     width: calc(100% - var(--space-3xl));
+    /* Ancho mínimo para que links + botones quepan al encogerse con el scroll */
+    min-width: min(1000px, calc(100% - var(--space-3xl)));
     max-width: 1320px;
     z-index: 100;
-    opacity: 0;
+    /* Entrada por CSS: no espera a que cargue el JS (mejora LCP) */
+    animation: navbarIn 1s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  }
+
+  @keyframes navbarIn {
+    from {
+      opacity: 0;
+      translate: 0 -30px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
   }
 
   .navbar__inner {
@@ -379,15 +397,15 @@ import { Image } from "astro:assets";
   }
 
   /* ── Mobile Responsive Navbar ── */
-  @media (max-width: 992px) {
+  @media (max-width: 1100px) {
     .navbar {
-      width: 90%;
+      width: calc(100% - var(--space-xl));
+      min-width: 0;
+      top: var(--space-md);
     }
-  }
 
-  @media (max-width: 768px) {
-    .navbar {
-      width: 92%;
+    .navbar__logo-img {
+      height: 30px;
     }
 
     .navbar__inner {
@@ -514,7 +532,7 @@ import { Image } from "astro:assets";
 
   if (dropdownBtn && dropdownLi) {
     dropdownBtn.addEventListener("click", (e) => {
-      if (window.innerWidth <= 768) {
+      if (window.innerWidth <= 1100) {
         e.preventDefault();
         dropdownLi.classList.toggle("navbar__dropdown--active");
       }
@@ -522,53 +540,13 @@ import { Image } from "astro:assets";
   }
 
   if (navbar) {
-    // Animación de entrada (spring con bounce: 0.2, duration: 1s, delay: 0)
-    gsap.fromTo(
-      navbar,
-      {
-        opacity: 0,
-        y: -30,
-        xPercent: -50,
-      },
-      {
-        opacity: 1,
-        y: 0,
-        xPercent: -50,
-        duration: 1.0,
-        ease: "back.out(0.6)", // bounce: 0.2
-        delay: 0,
-      },
-    );
-
     const mm = gsap.matchMedia();
 
-    // Pantallas grandes (Desktop >= 1200px)
+    // Pantallas grandes (Desktop >= 1200px). El min-width del CSS evita
+    // que se encoja por debajo de lo que necesitan los links y botones.
     mm.add("(min-width: 1200px)", () => {
       const shrinkAnim = gsap.to(navbar, {
         width: "60%",
-        duration: 0.4,
-        ease: "back.out(0.6)", // bounce: 0.2
-        paused: true,
-        overwrite: "auto",
-      });
-
-      ScrollTrigger.create({
-        start: "top+=80 top",
-        end: 99999,
-        onUpdate: (self) => {
-          if (self.scroll() > 80) {
-            shrinkAnim.play();
-          } else {
-            shrinkAnim.reverse();
-          }
-        },
-      });
-    });
-
-    // Pantallas medianas / Tablets (769px a 1199px)
-    mm.add("(min-width: 769px) and (max-width: 1199px)", () => {
-      const shrinkAnim = gsap.to(navbar, {
-        width: "80%",
         duration: 0.4,
         ease: "back.out(0.6)", // bounce: 0.2
         paused: true,

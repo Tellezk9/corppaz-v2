@@ -13,6 +13,7 @@ import leaft from "../../assets/decoration/leaf.svg";
       widths={[768, 1280, 1920]}
       sizes="100vw"
       loading="eager"
+      fetchpriority="high"
       quality={85}
     />
     <div class="herov3__overlay"></div>
@@ -396,7 +397,6 @@ import leaft from "../../assets/decoration/leaf.svg";
 
   @keyframes v3ImgZoom {
     from {
-      opacity: 0;
       transform: scale(1.2);
     }
     to {
@@ -410,18 +410,19 @@ import leaft from "../../assets/decoration/leaf.svg";
   }
 
   .herov3__eyebrow {
-    animation: v3FadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+    animation: v3FadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
   }
 
   .herov3__title {
-    animation: v3FadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+    /* Retraso corto: el h1 es el LCP de la página */
+    animation: v3FadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
   }
 
   .herov3__subtitle {
-    animation: v3FadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
+    animation: v3FadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
   }
 
   .herov3__buttons {
-    animation: v3FadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.85s both;
+    animation: v3FadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
   }
 </style>

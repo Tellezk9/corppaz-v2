@@ -5,5 +5,10 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [react()]
+  site: 'https://corppaz.org',
+  integrations: [react()],
+  build: {
+    // CSS inline en el HTML para evitar peticiones que bloquean el render
+    inlineStylesheets: 'always',
+  },
 });

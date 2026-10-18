@@ -1,0 +1,23 @@
+# CORPPAZ — Corporación Todos por la Paz
+
+> CORPPAZ es una corporación colombiana que ejecuta proyectos sociales, agropecuarios, humanitarios y de desarrollo territorial para entidades públicas y privadas. Impulsamos el desarrollo comunitario y la transformación social desde la empatía y la acción.
+
+Sitio en español. Contenido institucional sobre servicios, proyectos, transparencia y convocatorias de empleo.
+
+## Páginas principales
+
+- [Inicio](https://corppaz.org/): Quiénes somos, historia, servicios, proyectos y contacto.
+- [Nosotros](https://corppaz.org/#sobre): Misión y trayectoria de la corporación.
+- [Servicios](https://corppaz.org/#servicios): Líneas de trabajo social, agropecuario, humanitario y territorial.
+- [Nuestro Programa Social / Transparencia](https://corppaz.org/transparencia): Información de transparencia y rendición de cuentas.
+- [Vacantes](https://corppaz.org/vacantes): Convocatorias de empleo y términos de referencia vigentes.
+- [Contacto](https://corppaz.org/#contacto): Formulario y canales de contacto.
+
+## Redes sociales
+
+- [Facebook](https://www.facebook.com/corpopaz)
+- [Instagram](https://www.instagram.com/corporaciontodosporlapaz/)
+
+## Optional
+
+- [humans.txt](https://corppaz.org/humans.txt): Créditos del sitio (desarrollado por North Pearl, https://northpearl.co/).
