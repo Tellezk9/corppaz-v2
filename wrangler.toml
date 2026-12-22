@@ -1,0 +1,11 @@
+# Configuración de Cloudflare Pages (corppaz.org).
+# Con este archivo en el repo, los bindings de aquí mandan sobre los del panel de Pages.
+name = "corppaz-v2"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "corppaz-db"
+database_id = "471fa941-50e9-40de-af6f-8282d92322f9"
+migrations_dir = "migrations"

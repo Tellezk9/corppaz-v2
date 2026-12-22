@@ -1,0 +1,26 @@
+---
+// Las URLs antiguas eran /vacante-detalle?id=<id> y /vacante-detalle-v2?id=<id>.
+// Cloudflare Pages no puede redirigir según el query string (_redirects lo ignora),
+// así que estas páginas mandan al usuario a /vacantes/<id> desde el navegador.
+interface Props {
+  fallbackId: string;
+}
+const { fallbackId } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Redirigiendo… — CORPPAZ</title>
+    <script is:inline define:vars={{ fallbackId }}>
+      var id = new URLSearchParams(location.search).get('id') || fallbackId;
+      location.replace('/vacantes/' + encodeURIComponent(id));
+    </script>
+  </head>
+  <body>
+    <p>Esta convocatoria cambió de dirección. <a href="/vacantes">Ver convocatorias</a></p>
+  </body>
+</html>

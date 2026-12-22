@@ -1,0 +1,24 @@
+---
+// Una página estática por convocatoria, generada en el build a partir de D1.
+import { getConvocatorias, type Convocatoria } from '../../lib/convocatorias';
+import DetalleVacante from '../../components/convocatorias/DetalleVacante.astro';
+import DetalleCotizacion from '../../components/convocatorias/DetalleCotizacion.astro';
+
+export async function getStaticPaths() {
+  const convocatorias = await getConvocatorias();
+  return convocatorias.map((vacante) => ({
+    params: { id: vacante.id },
+    props: { vacante },
+  }));
+}
+
+interface Props {
+  vacante: Convocatoria;
+}
+
+const { vacante } = Astro.props;
+---
+
+{vacante.tipo === 'cotizacion'
+  ? <DetalleCotizacion vacante={vacante} />
+  : <DetalleVacante vacante={vacante} />}

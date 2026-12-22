@@ -4,7 +4,9 @@ import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import { Image } from "astro:assets";
 import logoBig from "../assets/corppaz-icon-big.png";
-import { vacantesList } from "../components/data/vacantesData.js";
+import { getConvocatorias } from "../lib/convocatorias";
+
+const vacantesList = await getConvocatorias();
 
 // Extraer áreas y contratos únicos de la base de datos
 const areas = [...new Set(vacantesList.map((v: any) => v.area))].filter(
@@ -68,7 +70,7 @@ const contratos = [
           vacantesList
             .filter((v: any) => v.isActive !== false)
             .map((v: any) => {
-              const detailHref = v.detailUrl || (v.isV2 ? `/vacante-detalle-v2?id=${v.id}` : `/vacante-detalle?id=${v.id}`);
+              const detailHref = `/vacantes/${v.id}`;
               return (
                 <div
                   class="v-card-reveal reveal"
