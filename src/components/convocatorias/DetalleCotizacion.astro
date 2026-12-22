@@ -4,6 +4,7 @@ import Navbar from '../Navbar.astro';
 import Footer from '../Footer.astro';
 import type { Convocatoria } from '../../lib/convocatorias';
 import { cleanText, fechaCierre, resumen } from '../../lib/texto';
+import { formato, lista, filasItems, enlacesCorreo } from '../../lib/html';
 
 interface Props {
   vacante: Convocatoria;
@@ -11,18 +12,7 @@ interface Props {
 
 const { vacante } = Astro.props;
 
-// Mismo marcado que antes generaba el script con innerHTML (sin atributos de alcance de Astro)
-const lista = (items?: string[]) => (items ?? []).map((item) => `<li>${item}</li>`).join('');
 const hay = (items?: unknown[]) => Array.isArray(items) && items.length > 0;
-const filasItems = (vacante.items ?? []).map((it: any) => `
-          <tr>
-            <td class="td-item-num" style="text-align: center;">${it.item}</td>
-            <td class="td-item-name">${it.nombre}</td>
-            <td style="text-align: center;"><span class="unit-badge">${it.unidad}</span></td>
-            <td style="text-align: center;"><span class="qty-badge">${it.cantidad}</span></td>
-          </tr>
-        `).join('');
-
 const emails: string[] = vacante.postulacion?.emails ?? [];
 ---
 
@@ -72,13 +62,13 @@ const emails: string[] = vacante.postulacion?.emails ?? [];
         <main class="v-main">
 
           <h2>Contexto y antecedentes</h2>
-          <p id="v-antecedentes" set:html={cleanText(vacante.antecedentes)}></p>
+          <p id="v-antecedentes" set:html={formato(cleanText(vacante.antecedentes))}></p>
 
           <h2>Objeto del suministro</h2>
-          <p id="v-objeto" set:html={cleanText(vacante.objeto)}></p>
+          <p id="v-objeto" set:html={formato(cleanText(vacante.objeto))}></p>
 
           <h2>Alcance de la contratación</h2>
-          <p id="v-alcance" set:html={cleanText(vacante.alcance)}></p>
+          <p id="v-alcance" set:html={formato(cleanText(vacante.alcance))}></p>
 
           <!-- Especificaciones Técnicas / Tabla de Items -->
           {hay(vacante.items) && (
@@ -95,7 +85,7 @@ const emails: string[] = vacante.postulacion?.emails ?? [];
                       <th class="th-qty">Cantidad</th>
                     </tr>
                   </thead>
-                  <tbody id="table-items-body" set:html={filasItems}></tbody>
+                  <tbody id="table-items-body" set:html={filasItems(vacante.items)}></tbody>
                 </table>
               </div>
             </div>
@@ -126,11 +116,11 @@ const emails: string[] = vacante.postulacion?.emails ?? [];
           <div class="v-mini-grid">
             <div class="v-mini-card" id="card-supervision">
               <h4>Supervisión y Control de Calidad</h4>
-              <p id="v-supervisor" set:html={cleanText(vacante.supervisor)}></p>
+              <p id="v-supervisor" set:html={formato(cleanText(vacante.supervisor))}></p>
             </div>
             <div class="v-mini-card" id="card-pago">
               <h4>Forma de Pago</h4>
-              <p id="v-forma-pago" set:html={cleanText(vacante.formaPago)}></p>
+              <p id="v-forma-pago" set:html={formato(cleanText(vacante.formaPago))}></p>
             </div>
           </div>
 
@@ -191,9 +181,7 @@ const emails: string[] = vacante.postulacion?.emails ?? [];
             )}
 
             <p class="instruction-text">Remite tu cotización y documentos requeridos a los siguientes correos electrónicos:</p>
-            <div id="postulacion-emails" class="email-list" set:html={emails.map((m) => `
-        <a href="mailto:${m}">${m}</a>
-      `).join('')}></div>
+            <div id="postulacion-emails" class="email-list" set:html={enlacesCorreo(emails)}></div>
 
             <p class="instruction-text">Utiliza el siguiente asunto en el mensaje:</p>
             <div class="subject-box">

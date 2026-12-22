@@ -4,6 +4,7 @@ import Navbar from '../Navbar.astro';
 import Footer from '../Footer.astro';
 import type { Convocatoria } from '../../lib/convocatorias';
 import { cleanText, fechaCierre, valorTotalCorto, resumen } from '../../lib/texto';
+import { formato, lista, enlacesCorreo, valorTotalHtml } from '../../lib/html';
 
 interface Props {
   vacante: Convocatoria;
@@ -11,8 +12,6 @@ interface Props {
 
 const { vacante } = Astro.props;
 
-// Mismo marcado que antes generaba el script con innerHTML (sin atributos de alcance de Astro)
-const lista = (items?: string[]) => (items ?? []).map((item) => `<li>${item}</li>`).join('');
 const hay = (items?: unknown[]) => Array.isArray(items) && items.length > 0;
 
 const emails: string[] = vacante.postulacion?.emails ?? [];
@@ -65,13 +64,13 @@ const totalValueShort = valorTotalCorto(vacante.totalValue);
         <main class="v-main">
 
           <h2>Contexto y antecedentes</h2>
-          <p id="v-antecedentes">{cleanText(vacante.antecedentes)}</p>
+          <p id="v-antecedentes" set:html={formato(cleanText(vacante.antecedentes))}></p>
 
           <h2>Objetivo de la contratación</h2>
-          <p id="v-objeto">{cleanText(vacante.objeto)}</p>
+          <p id="v-objeto" set:html={formato(cleanText(vacante.objeto))}></p>
 
           <h2>Alcance del trabajo</h2>
-          <p id="v-alcance">{cleanText(vacante.alcance)}</p>
+          <p id="v-alcance" set:html={formato(cleanText(vacante.alcance))}></p>
 
           <!-- Secciones Dinámicas -->
           {hay(vacante.actividades) && (
@@ -120,14 +119,14 @@ const totalValueShort = valorTotalCorto(vacante.totalValue);
           <div class="v-mini-grid">
             <div class="v-mini-card" id="card-supervision">
               <h4>Supervisión</h4>
-              <p id="v-supervisor">{cleanText(vacante.supervisor)}</p>
+              <p id="v-supervisor" set:html={formato(cleanText(vacante.supervisor))}></p>
             </div>
             <div class="v-mini-card" id="card-pago">
               <h4>Esquema de pago</h4>
               {vacante.totalValue && (
-                <p id="v-total-value" class="total-value-box" style="display:block;" set:html={`<strong>Valor total:</strong> ${vacante.totalValue}`}></p>
+                <p id="v-total-value" class="total-value-box" style="display:block;" set:html={valorTotalHtml(vacante.totalValue)}></p>
               )}
-              <p id="v-forma-pago">{cleanText(vacante.formaPago)}</p>
+              <p id="v-forma-pago" set:html={formato(cleanText(vacante.formaPago))}></p>
             </div>
           </div>
 
@@ -190,9 +189,7 @@ const totalValueShort = valorTotalCorto(vacante.totalValue);
             )}
 
             <p class="instruction-text">Envía tu hoja de vida y soportes académicos/laborales a los siguientes correos electrónicos:</p>
-            <div id="postulacion-emails" class="email-list" set:html={emails.map((m) => `
-        <a href="mailto:${m}">${m}</a>
-      `).join('')}></div>
+            <div id="postulacion-emails" class="email-list" set:html={enlacesCorreo(emails)}></div>
 
             <p class="instruction-text">Utiliza el siguiente asunto exacto:</p>
             <div class="subject-box">

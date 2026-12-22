@@ -63,7 +63,7 @@ export function valorTotalCorto(totalVal?: string): string | null {
 
 /** Texto plano corto para <meta name="description">. */
 export function resumen(text?: string, max = 155): string {
-  const plano = cleanText(text).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const plano = cleanText(text).replace(/<[^>]+>/g, '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
   if (plano.length <= max) return plano;
   return plano.slice(0, max - 1).replace(/\s+\S*$/, '') + '…';
 }

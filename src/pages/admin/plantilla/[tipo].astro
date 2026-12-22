@@ -1,0 +1,35 @@
+---
+// Plantillas de la vista previa del panel /admin: la misma página real de una convocatoria,
+// con TODAS las secciones presentes. El panel la carga en un iframe y reemplaza el contenido
+// con lo que se está escribiendo (src/admin/vistaPrevia.ts), así se ve exactamente igual al sitio.
+import DetalleVacante from '../../../components/convocatorias/DetalleVacante.astro';
+import DetalleCotizacion from '../../../components/convocatorias/DetalleCotizacion.astro';
+import type { Convocatoria } from '../../../lib/convocatorias';
+
+export function getStaticPaths() {
+  return [{ params: { tipo: 'vacante' } }, { params: { tipo: 'cotizacion' } }];
+}
+
+const { tipo } = Astro.params;
+const uno = ['…'];
+const vacante: Convocatoria = {
+  id: 'vista-previa',
+  slug: 'vista-previa',
+  tipo: tipo as Convocatoria['tipo'],
+  isActive: true,
+  highlighted: false,
+  isV2: tipo === 'cotizacion',
+  orden: 0,
+  title: 'Vista previa',
+  subTitle: '…', location: '…', area: '…', contractType: '…', salary: '…', duration: '…',
+  totalValue: '…',
+  antecedentes: '…', objeto: '…', alcance: '…', supervisor: '…', formaPago: '…',
+  actividades: uno, productos: uno, perfil: uno, criterios: uno, requisitosCotizacion: uno,
+  documentos: uno, principios: uno,
+  items: [{ item: '1', nombre: '…', unidad: '…', cantidad: '…' }],
+  cronograma: [{ actividad: 'Cierre', fecha: '…', hora: '…', lugar: '' }],
+  postulacion: { emails: ['correo@ejemplo.com'], asunto: '…', instrucciones: '…' },
+};
+---
+
+{tipo === 'cotizacion' ? <DetalleCotizacion vacante={vacante} /> : <DetalleVacante vacante={vacante} />}

@@ -1,0 +1,25 @@
+---
+// Panel de convocatorias. Protegido por Cloudflare Access (ver ADMIN.md); el API valida además
+// cada petición (functions/api/admin/_middleware.ts). Esta página no contiene datos: los pide al API.
+import '../../admin/admin.css';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Panel de convocatorias · CORPPAZ</title>
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body>
+    <div id="app"><p class="pantalla-centro tenue">Cargando panel…</p></div>
+    <noscript><p class="pantalla-centro">Activa JavaScript para usar el panel.</p></noscript>
+    <script>
+      import { montar } from '../../admin/App';
+      montar(document.getElementById('app')!);
+    </script>
+  </body>
+</html>
