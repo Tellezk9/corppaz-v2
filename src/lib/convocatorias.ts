@@ -13,6 +13,8 @@
 
 export type Convocatoria = {
   id: string;
+  /** Parte de la URL: /vacantes/<slug>/ */
+  slug: string;
   tipo: 'vacante' | 'cotizacion';
   isActive: boolean;
   highlighted: boolean;
@@ -23,6 +25,7 @@ export type Convocatoria = {
 
 type Fila = {
   id: string;
+  slug: string | null;
   tipo: 'vacante' | 'cotizacion';
   activa: number;
   destacada: number;
@@ -30,7 +33,7 @@ type Fila = {
   data: string;
 };
 
-const SQL = 'SELECT id, tipo, activa, destacada, orden, data FROM convocatorias ORDER BY orden, creado DESC';
+const SQL = 'SELECT id, slug, tipo, activa, destacada, orden, data FROM convocatorias ORDER BY orden, creado DESC';
 
 async function filasRemotas(accountId: string, databaseId: string, token: string): Promise<Fila[]> {
   const res = await fetch(
@@ -86,6 +89,7 @@ export function getConvocatorias(): Promise<Convocatoria[]> {
     return filas.map((f) => ({
       ...JSON.parse(f.data),
       id: f.id,
+      slug: f.slug || f.id,
       tipo: f.tipo,
       isActive: f.activa === 1,
       highlighted: f.destacada === 1,

@@ -70,7 +70,7 @@ const contratos = [
           vacantesList
             .filter((v: any) => v.isActive !== false)
             .map((v: any) => {
-              const detailHref = `/vacantes/${v.id}`;
+              const detailHref = `/vacantes/${v.slug}`;
               return (
                 <div
                   class="v-card-reveal reveal"

@@ -7,7 +7,7 @@ import DetalleCotizacion from '../../components/convocatorias/DetalleCotizacion.
 export async function getStaticPaths() {
   const convocatorias = await getConvocatorias();
   return convocatorias.map((vacante) => ({
-    params: { id: vacante.id },
+    params: { slug: vacante.slug },
     props: { vacante },
   }));
 }

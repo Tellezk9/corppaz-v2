@@ -1,11 +1,14 @@
 ---
 // Las URLs antiguas eran /vacante-detalle?id=<id> y /vacante-detalle-v2?id=<id>.
 // Cloudflare Pages no puede redirigir según el query string (_redirects lo ignora),
-// así que estas páginas mandan al usuario a /vacantes/<id> desde el navegador.
+// así que estas páginas mandan al usuario a /vacantes/<slug> desde el navegador.
+import { getConvocatorias } from '../../lib/convocatorias';
+
 interface Props {
   fallbackId: string;
 }
 const { fallbackId } = Astro.props;
+const slugs = Object.fromEntries((await getConvocatorias()).map((c) => [c.id, c.slug]));
 ---
 
 <!doctype html>
@@ -15,9 +18,9 @@ const { fallbackId } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, follow" />
     <title>Redirigiendo… — CORPPAZ</title>
-    <script is:inline define:vars={{ fallbackId }}>
+    <script is:inline define:vars={{ fallbackId, slugs }}>
       var id = new URLSearchParams(location.search).get('id') || fallbackId;
-      location.replace('/vacantes/' + encodeURIComponent(id));
+      location.replace(slugs[id] ? '/vacantes/' + slugs[id] + '/' : '/vacantes');
     </script>
   </head>
   <body>
