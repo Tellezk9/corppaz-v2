@@ -2,6 +2,11 @@
 // Panel de convocatorias. Protegido por Cloudflare Access (ver ADMIN.md); el API valida además
 // cada petición (functions/api/admin/_middleware.ts). Esta página no contiene datos: los pide al API.
 import '../../admin/admin.css';
+import imagotipo from '../../assets/imagotipo.png';
+import isotipo from '../../assets/corppaz-icon-big.png';
+
+const fuentes =
+  'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap';
 ---
 
 <!doctype html>
@@ -11,11 +16,18 @@ import '../../admin/admin.css';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="referrer" content="no-referrer" />
-    <title>Panel de convocatorias · CORPPAZ</title>
+    <meta name="google" content="notranslate" />
+    <title>Panel de convocatorias — CORPPAZ</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
     <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fuentes} />
   </head>
   <body>
-    <div id="app"><p class="pantalla-centro tenue">Cargando panel…</p></div>
+    <div id="app" data-logo={imagotipo.src} data-isotipo={isotipo.src}>
+      <div class="pantalla-centro"><img src={imagotipo.src} alt="CORPPAZ" height="36" class="logo-carga" /></div>
+    </div>
     <noscript><p class="pantalla-centro">Activa JavaScript para usar el panel.</p></noscript>
     <script>
       import { montar } from '../../admin/App';

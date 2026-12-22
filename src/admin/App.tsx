@@ -8,6 +8,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { api } from './api';
 import { mensajeError, type Aviso, type Avisar } from './util';
+import { leerMarca, marca } from './marca';
 import { Lista } from './Lista';
 import { Editor } from './Editor';
 import type { Tipo } from '../lib/admin/esquema';
@@ -55,27 +56,30 @@ function App() {
   if (errorSesion) {
     return (
       <div className="pantalla-centro">
-        <div className="tarjeta">
-          <h1>Panel de convocatorias</h1>
+        <div className="tarjeta tarjeta-centro">
+          <img src={marca.logo} alt="CORPPAZ" height={36} className="logo-carga" />
+          <h1>Panel de <span className="acento">convocatorias</span></h1>
           <p>{errorSesion}</p>
           <button className="btn btn-primario" onClick={() => location.reload()}>Recargar</button>
         </div>
       </div>
     );
   }
-  if (!email) return <div className="pantalla-centro"><p className="tenue">Cargando panel…</p></div>;
+  if (!email) return <div className="pantalla-centro"><img src={marca.logo} alt="CORPPAZ" height={36} className="logo-carga" /></div>;
 
   return (
     <>
       <header className="barra">
-        <a href="#/" className="marca">
-          <span className="marca-logo">CORPPAZ</span>
-          <span className="marca-texto">Panel de convocatorias</span>
-        </a>
-        <div className="barra-derecha">
-          <a href="/vacantes" target="_blank" rel="noopener" className="enlace-barra">Ver sitio ↗</a>
-          <span className="usuario" title="Sesión iniciada">{email}</span>
-          <a href="/cdn-cgi/access/logout" className="enlace-barra">Salir</a>
+        <div className="barra-pildora">
+          <a href="#/" className="marca" aria-label="Panel de convocatorias — inicio">
+            <img src={marca.logo} alt="CORPPAZ" height={36} className="marca-logo" />
+            <span className="marca-texto">Panel de convocatorias</span>
+          </a>
+          <div className="barra-derecha">
+            <span className="usuario" title="Sesión iniciada">{email}</span>
+            <a href="/vacantes" target="_blank" rel="noopener" className="btn btn-contorno btn-chico">Ver sitio ↗</a>
+            <a href="/cdn-cgi/access/logout" className="btn btn-fantasma btn-chico">Salir</a>
+          </div>
         </div>
       </header>
 
@@ -97,5 +101,6 @@ function App() {
 }
 
 export function montar(elemento: HTMLElement) {
+  leerMarca(elemento);
   createRoot(elemento).render(<App />);
 }

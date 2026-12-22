@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { api, type Resumen } from './api';
 import { ir, mensajeError, textoPublicacion, type Avisar } from './util';
 import { fechaCierre } from '../lib/texto';
+import { marca } from './marca';
 
 type Filtro = 'todas' | 'activas' | 'inactivas';
 
@@ -74,13 +75,15 @@ export function Lista({ avisar }: { avisar: Avisar }) {
   return (
     <section>
       <div className="encabezado">
+        <img className="decoracion" src={marca.isotipo} alt="" aria-hidden="true" />
         <div>
-          <h1>Convocatorias</h1>
-          <p className="tenue">Vacantes y solicitudes de cotización publicadas en corppaz.org/vacantes</p>
+          <span className="eyebrow">Panel de administración</span>
+          <h1>Convocatorias y <span className="acento">vacantes</span></h1>
+          <p className="intro">Crea, edita y publica las vacantes y solicitudes de cotización de corppaz.org/vacantes.</p>
         </div>
         <div className="acciones">
           <button className="btn btn-primario" onClick={() => ir('#/nueva/vacante')}>+ Nueva vacante</button>
-          <button className="btn btn-primario" onClick={() => ir('#/nueva/cotizacion')}>+ Nueva cotización</button>
+          <button className="btn btn-contorno" onClick={() => ir('#/nueva/cotizacion')}>+ Nueva cotización</button>
         </div>
       </div>
 

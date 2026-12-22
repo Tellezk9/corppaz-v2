@@ -360,7 +360,7 @@ function TablaItems({ items, onChange, errores }: { items: Item[]; onChange: (it
         {items.length > 0 && (
           <button type="button" className="btn btn-chico btn-peligro" onClick={() => window.confirm('¿Vaciar toda la tabla?') && onChange([])}>Vaciar tabla</button>
         )}
-        <span className="tenue">{items.length} filas</span>
+        <span className="tenue">{items.length} {items.length === 1 ? 'fila' : 'filas'}</span>
       </div>
     </div>
   );
