@@ -1,63 +1,54 @@
 ---
-// Aviso "Tenemos convocatorias abiertas": aparece 1,5 s después de que carga la página, cada vez
-// que se entra, y solo si hay convocatorias activas. Es informativo y cálido: lleva a /vacantes.
+// Aviso "Convocatorias abiertas" con estilo de afiche: foto real del equipo, titular grueso,
+// cinta y sello. Aparece 1,5 s después de que carga la página, cada vez que se entra, y solo si
+// hay convocatorias activas. Es informativo: no lista las convocatorias, lleva a /vacantes.
 import { Image } from 'astro:assets';
-import imagotipo from '../assets/imagotipo.png';
-import isotipo from '../assets/corppaz-icon-big.png';
+import foto from '../assets/personas.png';
+import logoBlanco from '../assets/Logo_corppaz_letras_blancas.png';
 import { getConvocatorias } from '../lib/convocatorias';
 
-const n = (await getConvocatorias()).filter((c) => c.isActive).length;
+const activas = (await getConvocatorias()).filter((c) => c.isActive);
+const n = activas.length;
+const tipos = [
+  activas.some((c) => c.tipo === 'vacante') && 'Vacantes',
+  activas.some((c) => c.tipo === 'cotizacion') && 'Cotizaciones',
+].filter(Boolean) as string[];
 ---
 
 {n > 0 && (
   <dialog id="aviso-convocatorias" class="aviso" aria-labelledby="aviso-titulo" data-lenis-prevent>
     <div class="aviso__caja" tabindex="-1" autofocus>
-      <span class="aviso__fondo" aria-hidden="true">
-        <span class="aviso__mancha aviso__mancha--a"></span>
-        <span class="aviso__mancha aviso__mancha--b"></span>
-      </span>
-
-      <header class="aviso__top">
-        <Image src={imagotipo} alt="CORPPAZ" width={260} class="aviso__logo" />
+      <div class="aviso__foto">
+        <Image src={foto} alt="" width={920} quality={72} loading="eager" fetchpriority="low" class="aviso__img" />
+        <Image src={logoBlanco} alt="CORPPAZ" width={240} loading="eager" fetchpriority="low" class="aviso__logo" />
         <button type="button" class="aviso__cerrar" aria-label="Cerrar" data-cerrar>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
         </button>
-      </header>
-
-      <div class="aviso__ilustracion" aria-hidden="true">
-        <svg class="aviso__curva" viewBox="0 0 300 150" fill="none">
-          <path d="M8 118 C 60 150, 70 40, 150 22 S 270 40, 292 92" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 9"></path>
-        </svg>
-        <span class="aviso__circulo">
-          <Image src={isotipo} alt="" width={160} class="aviso__isotipo" />
-        </span>
-        <svg class="aviso__destello aviso__destello--1" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="currentColor"></path></svg>
-        <svg class="aviso__destello aviso__destello--2" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="currentColor"></path></svg>
-        <svg class="aviso__corazon" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2.1 0 3.6 1.2 5.6 3.4C14 6.2 15.5 5 17.6 5 21 5 23.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"></path></svg>
       </div>
 
-      <div class="aviso__cuerpo">
-        <span class="aviso__estado">
-          <span class="aviso__punto" aria-hidden="true"></span>
-          {n === 1 ? '1 convocatoria activa' : `${n} convocatorias activas`}
-        </span>
-
+      <div class="aviso__titular">
+        <p class="aviso__kicker">Trabaja con nosotros</p>
         <h2 id="aviso-titulo">
-          Tenemos convocatorias
-          <span class="aviso__acento">
-            abiertas
-            <svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8c18-5 36-6 56-3s40 3 58-2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg>
-          </span>
+          <span class="aviso__grande">Convocatorias</span>
+          <span class="aviso__cinta">abiertas</span>
         </h2>
-        <p class="aviso__texto">
-          Súmate a nuestro equipo y a los proyectos que <strong>siembran paz en las comunidades.</strong>
-        </p>
+        <span class="aviso__sello"><b>{n}</b> {n === 1 ? 'activa' : 'activas'}</span>
+      </div>
 
+      <div class="aviso__info">
+        {tipos.length > 0 && (
+          <ul class="aviso__tipos">
+            {tipos.map((t) => <li>{t}</li>)}
+          </ul>
+        )}
+        <p class="aviso__texto">Súmate a los proyectos que construyen paz en los territorios.</p>
+      </div>
+
+      <div class="aviso__barra">
+        <span class="aviso__lema">corppaz.org</span>
         <a href="/vacantes" class="aviso__cta">
           Ver convocatorias
-          <span class="aviso__flecha" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-          </span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
         </a>
       </div>
     </div>
@@ -69,250 +60,210 @@ const n = (await getConvocatorias()).filter((c) => c.isActive).length;
     /* El reset global (* { margin: 0 }) quita el centrado por defecto de <dialog> */
     margin: auto;
     inset: 0;
-    width: min(420px, calc(100vw - 32px));
+    width: min(440px, calc(100vw - 32px));
     max-height: calc(100dvh - 32px);
     padding: 0;
     border: none;
-    border-radius: 32px;
+    border-radius: 20px;
     background: var(--color-bg, #faf8f5);
     color: var(--color-primary, #043a39);
-    box-shadow: 0 40px 80px -30px rgba(4, 58, 57, 0.45);
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
     overflow: hidden;
   }
-  .aviso[open] { animation: aviso-entra 0.7s cubic-bezier(0.34, 1.35, 0.64, 1) both; }
+  .aviso[open] { animation: aviso-entra 0.55s cubic-bezier(0.34, 1.3, 0.64, 1) both; }
   .aviso[open]::backdrop {
-    background: rgba(4, 58, 57, 0.4);
-    backdrop-filter: blur(6px);
+    background: rgba(4, 58, 57, 0.55);
+    backdrop-filter: blur(4px);
     animation: aviso-fondo 0.35s ease both;
   }
   .aviso.cerrando { animation: aviso-sale 0.2s ease both; }
   .aviso.cerrando::backdrop { animation: aviso-fondo 0.2s ease reverse both; }
 
-  @keyframes aviso-entra { from { opacity: 0; translate: 0 28px; scale: 0.94; } to { opacity: 1; translate: 0 0; scale: 1; } }
+  @keyframes aviso-entra { from { opacity: 0; translate: 0 28px; scale: 0.95; } to { opacity: 1; translate: 0 0; scale: 1; } }
   @keyframes aviso-sale { to { opacity: 0; translate: 0 12px; scale: 0.97; } }
   @keyframes aviso-fondo { from { opacity: 0; } to { opacity: 1; } }
 
-  /* Papel crema con un grano muy suave */
   .aviso__caja {
+    container-type: inline-size;
     position: relative;
-    isolation: isolate;
     max-height: calc(100dvh - 32px);
     overflow-x: hidden;
     overflow-y: auto;
-    text-align: center;
     font-family: var(--font-body, "Inter", sans-serif);
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.02 0 0 0 0 0.23 0 0 0 0 0.22 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-      var(--color-bg, #faf8f5);
   }
   .aviso__caja:focus, .aviso__caja:focus-visible { outline: none; }
 
-  /* Manchas de color difuminadas, como acuarela */
-  .aviso__fondo {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .aviso__mancha {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(40px);
-    pointer-events: none;
-  }
-  .aviso__mancha--a { width: 220px; height: 220px; top: -60px; right: -70px; background: rgba(248, 174, 161, 0.45); }
-  .aviso__mancha--b { width: 200px; height: 200px; bottom: -80px; left: -70px; background: rgba(4, 58, 57, 0.1); }
-
-  .aviso__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 18px 0 26px;
-  }
-  .aviso__logo { height: 28px; width: auto; }
-  .aviso__cerrar {
-    width: 34px;
-    height: 34px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    color: var(--color-primary, #043a39);
-    background: rgba(255, 255, 255, 0.75);
-    box-shadow: 0 2px 8px rgba(4, 58, 57, 0.08);
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-  .aviso__cerrar:hover { background: var(--color-primary, #043a39); color: #fff; }
-
-  /* Ilustración: el corazón de CORPPAZ flotando, con destellos y una línea curva */
-  .aviso__ilustracion {
+  /* Foto real del equipo */
+  .aviso__foto {
     position: relative;
-    width: 260px;
-    height: 150px;
-    margin: 6px auto 0;
+    height: 220px;
+    background: var(--color-primary, #043a39);
   }
-  .aviso__curva {
-    position: absolute;
-    inset: 0;
+  .aviso__img {
     width: 100%;
     height: 100%;
-    color: rgba(4, 58, 57, 0.35);
+    object-fit: cover;
+    object-position: 46% 30%;
   }
-  .aviso__circulo {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 118px;
-    height: 118px;
-    translate: -50% -50%;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff 0%, #fde6e0 55%, #f8c9bf 100%);
-    box-shadow: 0 0 0 10px rgba(248, 174, 161, 0.18), 0 18px 34px -14px rgba(224, 127, 110, 0.6);
-    animation: aviso-flota 4.5s ease-in-out infinite;
-  }
-  .aviso__isotipo { width: 74px; height: auto; }
-  .aviso__destello { position: absolute; animation: aviso-brilla 2.6s ease-in-out infinite; }
-  .aviso__destello--1 { width: 22px; top: 6px; right: 34px; color: var(--color-secondary, #f8aea1); }
-  .aviso__destello--2 { width: 14px; bottom: 16px; left: 30px; color: var(--color-primary, #043a39); opacity: 0.55; animation-delay: 1.1s; }
-  .aviso__corazon {
-    position: absolute;
-    width: 18px;
-    bottom: 22px;
-    right: 44px;
-    color: #ef8f7d;
-    rotate: 12deg;
-    animation: aviso-late 1.8s ease-in-out infinite;
-  }
-  @keyframes aviso-flota { 0%, 100% { translate: -50% -50%; } 50% { translate: -50% calc(-50% - 6px); } }
-  @keyframes aviso-brilla { 0%, 100% { scale: 0.8; opacity: 0.6; } 50% { scale: 1.1; opacity: 1; } }
-  @keyframes aviso-late { 0%, 100% { scale: 1; } 15% { scale: 1.2; } 30% { scale: 1; } 45% { scale: 1.12; } }
-
-  .aviso__cuerpo { padding: 4px 30px 30px; }
-
-  .aviso__estado {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 14px;
-    padding: 6px 14px;
-    border-radius: var(--radius-full, 9999px);
-    background: #fff;
-    color: var(--color-primary, #043a39);
-    font-size: 0.8rem;
-    font-weight: 500;
-    box-shadow: 0 4px 14px -6px rgba(4, 58, 57, 0.25);
-  }
-  .aviso__punto {
-    position: relative;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #ef8f7d;
-  }
-  .aviso__punto::after {
+  .aviso__foto::after {
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: 50%;
-    background: #ef8f7d;
-    animation: aviso-pulso 1.8s ease-out infinite;
+    background: linear-gradient(to bottom, rgba(4, 58, 57, 0.55) 0%, rgba(4, 58, 57, 0) 34%);
+    pointer-events: none;
   }
-  @keyframes aviso-pulso { from { opacity: 0.7; scale: 1; } to { opacity: 0; scale: 2.8; } }
-
-  .aviso h2 {
-    font-weight: 600;
-    font-size: clamp(1.55rem, 6.4vw, 1.9rem);
-    letter-spacing: -0.035em;
-    line-height: 1.1;
-  }
-  .aviso__acento {
-    position: relative;
-    display: inline-block;
-    font-family: var(--font-serif, "Instrument Serif", serif);
-    font-style: italic;
-    font-weight: 400;
-    font-size: 1.45em;
-    letter-spacing: 0;
-    line-height: 1.05;
-    color: #ef8f7d;
-  }
-  .aviso__acento svg {
+  .aviso__logo {
     position: absolute;
-    left: 4%;
-    bottom: -2px;
-    width: 92%;
-    height: 10px;
-    color: var(--color-secondary, #f8aea1);
+    z-index: 1;
+    top: 18px;
+    left: 20px;
+    height: 26px;
+    width: auto;
   }
-
-  .aviso__texto {
-    max-width: 30ch;
-    margin: 14px auto 0;
-    font-size: 0.95rem;
-    line-height: 1.55;
-    color: #4a5c5a;
-  }
-  .aviso__texto strong { color: var(--color-primary, #043a39); font-weight: 600; }
-
-  /* Igual al botón "Contáctanos" del navbar */
-  .aviso__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 22px;
-    padding: 7px 7px 7px 24px;
-    border-radius: var(--radius-full, 9999px);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 600;
-    white-space: nowrap;
-    background-image: linear-gradient(135deg, var(--color-secondary, #f8aea1) 0%, #e07f6e 100%);
-    box-shadow: 0 10px 22px -8px rgba(224, 127, 110, 0.7);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .aviso__flecha {
-    width: 34px;
-    height: 34px;
+  .aviso__cerrar {
+    position: absolute;
+    z-index: 1;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
     display: grid;
     place-items: center;
     border-radius: 50%;
-    color: #e07f6e;
+    color: var(--color-primary, #043a39);
     background: #fff;
-    transition: transform 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: background 0.2s ease, color 0.2s ease;
   }
-  .aviso__cta:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -8px rgba(224, 127, 110, 0.75); }
-  .aviso__cta:hover .aviso__flecha { transform: translateX(3px); }
+  .aviso__cerrar:hover { background: var(--color-secondary, #f8aea1); }
+
+  /* Titular: bloque verde con corte diagonal sobre la foto */
+  .aviso__titular {
+    position: relative;
+    margin-top: -46px;
+    padding: 46px 22px 30px;
+    background: var(--color-primary, #043a39);
+    color: #fff;
+    clip-path: polygon(0 34px, 100% 0, 100% 100%, 0 100%);
+  }
+  .aviso__kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-secondary, #f8aea1);
+    margin-bottom: 8px;
+  }
+  .aviso h2 { display: flex; flex-direction: column; align-items: flex-start; }
+  .aviso__grande {
+    font-size: clamp(1.7rem, 10cqw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+  .aviso__cinta {
+    margin: 8px 0 0 -30px;
+    padding: 6px 22px 8px 30px;
+    rotate: -3deg;
+    background: linear-gradient(90deg, #ef8f7d 0%, var(--color-secondary, #f8aea1) 100%);
+    color: var(--color-primary, #043a39);
+    font-size: clamp(1.5rem, 8.6cqw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-transform: uppercase;
+    box-shadow: 0 8px 0 -2px rgba(0, 0, 0, 0.22);
+  }
+  .aviso__sello {
+    position: absolute;
+    right: 18px;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px 14px 8px;
+    rotate: 4deg;
+    background: #fff;
+    color: var(--color-primary, #043a39);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1;
+    box-shadow: 0 8px 0 -2px rgba(0, 0, 0, 0.22);
+  }
+  .aviso__sello b { font-size: 2.1rem; font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; }
+
+  .aviso__info { padding: 20px 22px 18px; }
+  .aviso__tipos { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-bottom: 12px; }
+  .aviso__tipos li {
+    padding: 7px 18px;
+    border-radius: var(--radius-full, 9999px);
+    background: rgba(248, 174, 161, 0.35);
+    color: var(--color-primary, #043a39);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .aviso__texto { font-size: 0.95rem; line-height: 1.45; color: #36504e; }
+
+  /* Barra inferior oscura con el botón */
+  .aviso__barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 14px 14px 22px;
+    background: #022827;
+  }
+  .aviso__lema {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  .aviso__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: var(--radius-full, 9999px);
+    background: var(--color-secondary, #f8aea1);
+    color: var(--color-primary, #043a39);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .aviso__cta svg { transition: transform 0.2s ease; }
+  .aviso__cta:hover { background: #fff; }
+  .aviso__cta:hover svg { transform: translateX(3px); }
 
   .aviso :focus-visible { outline: 2px solid #ef8f7d; outline-offset: 2px; }
 
   :global(html:has(#aviso-convocatorias[open])) { overflow: hidden; }
 
-  @media (max-width: 420px) {
-    .aviso__top { padding: 16px 16px 0 22px; }
-    .aviso__logo { height: 24px; }
-    .aviso__ilustracion { width: 230px; height: 134px; }
-    .aviso__circulo { width: 104px; height: 104px; }
-    .aviso__isotipo { width: 64px; }
-    .aviso__cuerpo { padding: 2px 22px 26px; }
-    .aviso__texto { font-size: 0.9rem; }
+  @media (max-width: 400px) {
+    .aviso__foto { height: 190px; }
+    .aviso__lema { display: none; }
+    .aviso__barra { justify-content: center; padding-left: 14px; }
+    .aviso__cta { flex: 1; justify-content: center; }
   }
 
   /* Pantallas bajas (laptops con poca altura, móviles en horizontal) */
-  @media (max-height: 620px) {
-    .aviso__ilustracion { height: 112px; margin-top: 0; }
-    .aviso__circulo { width: 92px; height: 92px; }
-    .aviso__isotipo { width: 56px; }
-    .aviso__estado { margin-bottom: 10px; }
-    .aviso__cta { margin-top: 16px; }
-    .aviso__cuerpo { padding-bottom: 22px; }
+  @media (max-height: 640px) {
+    .aviso__foto { height: 140px; }
+    .aviso__info { padding-block: 14px 12px; }
+    .aviso__tipos { margin-bottom: 0; }
+    .aviso__texto { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .aviso[open], .aviso[open]::backdrop, .aviso.cerrando, .aviso.cerrando::backdrop,
-    .aviso__circulo, .aviso__destello, .aviso__corazon, .aviso__punto::after { animation: none; }
-    .aviso__cta, .aviso__flecha { transition: none; }
+    .aviso[open], .aviso[open]::backdrop, .aviso.cerrando, .aviso.cerrando::backdrop { animation: none; }
+    .aviso__cta, .aviso__cta svg { transition: none; }
   }
 </style>
 
