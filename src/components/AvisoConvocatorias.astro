@@ -18,7 +18,7 @@ const hay = (await getConvocatorias()).some((c) => c.isActive);
       <div class="aviso__panel">
         <span class="aviso__etiqueta"><span class="aviso__punto" aria-hidden="true"></span>Convocatorias abiertas</span>
 
-        <h2 id="aviso-titulo">Construyamos paz, juntos.</h2>
+        <h2 id="aviso-titulo">Convocatorias abiertas</h2>
         <svg class="aviso__trazo" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true">
           <path d="M2 8.5C50 4 120 2.5 218 5.5c-80 1-150 2.5-216 3z" fill="currentColor"></path>
         </svg>
@@ -34,20 +34,6 @@ const hay = (await getConvocatorias()).some((c) => c.isActive);
           </a>
           <button type="button" class="aviso__ahora-no" data-cerrar>Ahora no</button>
         </div>
-
-        <svg class="aviso__rama" viewBox="0 0 120 130" fill="none" aria-hidden="true">
-          <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8 128C30 100 52 70 96 18"></path>
-            <path d="M30 101c-14-4-24-14-26-30 16 2 25 14 26 30z"></path>
-            <path d="M30 101c-2-8 6-14 0-30"></path>
-            <path d="M46 81c-2-16 5-29 20-36 2 16-6 29-20 36z"></path>
-            <path d="M46 81c8-10 12-24 20-36"></path>
-            <path d="M62 62c-15-3-26-12-30-27 16 1 27 11 30 27z"></path>
-            <path d="M62 62c-6-8-18-18-30-27"></path>
-            <path d="M80 40c0-15 9-27 24-32 0 16-9 27-24 32z"></path>
-            <path d="M80 40c8-10 16-22 24-32"></path>
-          </g>
-        </svg>
       </div>
 
       <button type="button" class="aviso__cerrar" aria-label="Cerrar" data-cerrar>
@@ -207,15 +193,6 @@ const hay = (await getConvocatorias()).some((c) => c.isActive);
   }
   .aviso__ahora-no:hover { color: var(--color-primary, #043a39); text-decoration: underline; text-underline-offset: 4px; }
 
-  .aviso__rama {
-    position: absolute;
-    z-index: -1;
-    left: -8px;
-    bottom: -10px;
-    width: 96px;
-    color: #f3c3b7;
-    pointer-events: none;
-  }
 
   .aviso__cerrar {
     position: absolute;
@@ -266,7 +243,6 @@ const hay = (await getConvocatorias()).some((c) => c.isActive);
     .aviso__texto { margin-top: 18px; font-size: 0.95rem; }
     .aviso__acciones { margin-top: 24px; gap: 10px 16px; }
     .aviso__cta { padding: 14px 20px; gap: 10px; }
-    .aviso__rama { display: none; }
   }
 
   /* Pantallas bajas (laptops con poca altura, móviles en horizontal) */
