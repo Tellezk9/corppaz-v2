@@ -10,6 +10,7 @@ import { api } from './api';
 import { mensajeError, type Aviso, type Avisar } from './util';
 import { leerMarca, marca } from './marca';
 import { Cargador } from './Cargador';
+import { IconoCerrar, IconoExterno } from './Iconos';
 import { Lista } from './Lista';
 import { Editor } from './Editor';
 import type { Tipo } from '../lib/admin/esquema';
@@ -78,7 +79,7 @@ function App() {
           </a>
           <div className="barra-derecha">
             <span className="usuario" title="Sesión iniciada">{email}</span>
-            <a href="/vacantes" target="_blank" rel="noopener" className="btn btn-contorno btn-chico">Ver sitio ↗</a>
+            <a href="/vacantes" target="_blank" rel="noopener" className="btn btn-contorno btn-chico">Ver sitio <IconoExterno tam={14} /></a>
             <a href="/cdn-cgi/access/logout" className="btn btn-fantasma btn-chico">Salir</a>
           </div>
         </div>
@@ -87,7 +88,7 @@ function App() {
       {aviso && (
         <div className={`aviso aviso-${aviso.tipo}`} role={aviso.tipo === 'error' ? 'alert' : 'status'}>
           <span>{aviso.texto}</span>
-          <button className="aviso-cerrar" onClick={() => setAviso(null)} aria-label="Cerrar aviso">×</button>
+          <button className="aviso-cerrar" onClick={() => setAviso(null)} aria-label="Cerrar aviso"><IconoCerrar tam={18} /></button>
         </div>
       )}
 

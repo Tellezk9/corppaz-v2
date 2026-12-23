@@ -4,6 +4,7 @@ import { ir, mensajeError, textoPublicacion, type Avisar } from './util';
 import { fechaCierre } from '../lib/texto';
 import { marca } from './marca';
 import { Cargador } from './Cargador';
+import { IconoEstrella, IconoExterno, IconoMas } from './Iconos';
 
 type Filtro = 'todas' | 'activas' | 'inactivas';
 
@@ -83,8 +84,8 @@ export function Lista({ avisar }: { avisar: Avisar }) {
           <p className="intro">Crea, edita y publica las vacantes y solicitudes de cotización de corppaz.org/vacantes.</p>
         </div>
         <div className="acciones">
-          <button className="btn btn-primario" onClick={() => ir('#/nueva/vacante')}>+ Nueva vacante</button>
-          <button className="btn btn-contorno" onClick={() => ir('#/nueva/cotizacion')}>+ Nueva cotización</button>
+          <button className="btn btn-primario" onClick={() => ir('#/nueva/vacante')}><IconoMas /> Nueva vacante</button>
+          <button className="btn btn-contorno" onClick={() => ir('#/nueva/cotizacion')}><IconoMas /> Nueva cotización</button>
         </div>
       </div>
 
@@ -116,7 +117,7 @@ export function Lista({ avisar }: { avisar: Avisar }) {
               <div className="fila-info">
                 <div className="fila-etiquetas">
                   <span className={`etiqueta etiqueta-${f.tipo}`}>{f.tipo === 'vacante' ? 'Vacante' : 'Cotización'}</span>
-                  {f.destacada && <span className="etiqueta etiqueta-destacada">★ Destacada</span>}
+                  {f.destacada && <span className="etiqueta etiqueta-destacada"><IconoEstrella tam={12} llena /> Destacada</span>}
                   {!f.activa && <span className="etiqueta">Oculta</span>}
                 </div>
                 <a className="fila-titulo" href={`#/editar/${encodeURIComponent(f.id)}`}>{f.title || '(sin título)'}</a>
@@ -130,12 +131,12 @@ export function Lista({ avisar }: { avisar: Avisar }) {
                   <input type="checkbox" checked={f.activa} disabled={!!ocupado} onChange={(e) => cambiar(f, { activa: e.target.checked })} />
                   <span>{f.activa ? 'Activa' : 'Inactiva'}</span>
                 </label>
-                <button className="btn btn-chico" disabled={!!ocupado} onClick={() => cambiar(f, { destacada: !f.destacada })} title="Destacar en el listado">
-                  {f.destacada ? '★' : '☆'}
+                <button className="btn btn-chico" disabled={!!ocupado} onClick={() => cambiar(f, { destacada: !f.destacada })} title={f.destacada ? 'Quitar de destacadas' : 'Destacar en el listado'} aria-label={f.destacada ? 'Quitar de destacadas' : 'Destacar en el listado'} aria-pressed={f.destacada}>
+                  <IconoEstrella tam={15} llena={f.destacada} />
                 </button>
                 <a className="btn btn-chico" href={`#/editar/${encodeURIComponent(f.id)}`}>Editar</a>
                 <a className="btn btn-chico" href={`#/duplicar/${encodeURIComponent(f.id)}`} title="Crear una nueva a partir de esta">Duplicar</a>
-                <a className="btn btn-chico" href={`/vacantes/${f.slug}/`} target="_blank" rel="noopener">Ver ↗</a>
+                <a className="btn btn-chico" href={`/vacantes/${f.slug}/`} target="_blank" rel="noopener">Ver <IconoExterno tam={14} /></a>
                 <button className="btn btn-chico btn-peligro" disabled={!!ocupado} onClick={() => eliminar(f)}>Eliminar</button>
               </div>
             </li>

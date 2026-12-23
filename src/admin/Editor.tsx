@@ -6,6 +6,7 @@ import { pintarVistaPrevia } from './vistaPrevia';
 import { crearSlug, LIMITES, validarConvocatoria, type DatosConvocatoria, type FilaCronograma, type Item, type Tipo } from '../lib/admin/esquema';
 import { ErrorApi } from './api';
 import { Cargador } from './Cargador';
+import { IconoBajar, IconoCerrar, IconoMas, IconoSubir, IconoVolver } from './Iconos';
 
 type Modo = { tipo: 'nueva'; tipoConvocatoria: Tipo } | { tipo: 'editar'; id: string } | { tipo: 'duplicar'; id: string };
 type Errores = Record<string, string>;
@@ -71,7 +72,7 @@ export function Editor({ modo, avisar }: { modo: Modo; avisar: Avisar }) {
     return (
       <div className="tarjeta">
         <p>{errorCarga}</p>
-        <a className="btn" href="#/">← Volver a la lista</a>
+        <a className="btn" href="#/"><IconoVolver /> Volver a la lista</a>
       </div>
     );
   }
@@ -127,7 +128,7 @@ export function Editor({ modo, avisar }: { modo: Modo; avisar: Avisar }) {
   return (
     <div className="editor">
       <div className="editor-barra">
-        <button className="btn btn-chico" onClick={volver}>← Volver</button>
+        <button className="btn btn-chico" onClick={volver}><IconoVolver /> Volver</button>
         <div className="editor-titulo">
           <span className={`etiqueta etiqueta-${tipo}`}>{tipo === 'vacante' ? 'Vacante' : 'Cotización'}</span>
           <strong>{titulo}</strong>
@@ -347,9 +348,9 @@ function TablaItems({ items, onChange, errores }: { items: Item[]; onChange: (it
                 <td><input aria-label={`Unidad fila ${i + 1}`} value={it.unidad} maxLength={100} onChange={(e) => set(i, { unidad: e.target.value })} onPaste={(e) => alPegar(e, i)} /></td>
                 <td><input aria-label={`Cantidad fila ${i + 1}`} value={it.cantidad} maxLength={100} onChange={(e) => set(i, { cantidad: e.target.value })} onPaste={(e) => alPegar(e, i)} /></td>
                 <td className="col-acciones">
-                  <button type="button" title="Subir" onClick={() => onChange(mover(items, i, i - 1))}>↑</button>
-                  <button type="button" title="Bajar" onClick={() => onChange(mover(items, i, i + 1))}>↓</button>
-                  <button type="button" title="Quitar fila" className="quitar" onClick={() => onChange(items.filter((_, k) => k !== i))}>✕</button>
+                  <button type="button" title="Subir" aria-label="Subir fila" onClick={() => onChange(mover(items, i, i - 1))}><IconoSubir /></button>
+                  <button type="button" title="Bajar" aria-label="Bajar fila" onClick={() => onChange(mover(items, i, i + 1))}><IconoBajar /></button>
+                  <button type="button" title="Quitar fila" aria-label="Quitar fila" className="quitar" onClick={() => onChange(items.filter((_, k) => k !== i))}><IconoCerrar tam={15} /></button>
                 </td>
               </tr>
             ))}
@@ -357,7 +358,7 @@ function TablaItems({ items, onChange, errores }: { items: Item[]; onChange: (it
         </table>
       </div>
       <div className="tabla-pie">
-        <button type="button" className="btn btn-chico" onClick={() => onChange([...items, { item: String(items.length + 1), nombre: '', unidad: '', cantidad: '' }])}>+ Agregar fila</button>
+        <button type="button" className="btn btn-chico" onClick={() => onChange([...items, { item: String(items.length + 1), nombre: '', unidad: '', cantidad: '' }])}><IconoMas /> Agregar fila</button>
         {items.length > 0 && (
           <button type="button" className="btn btn-chico btn-peligro" onClick={() => window.confirm('¿Vaciar toda la tabla?') && onChange([])}>Vaciar tabla</button>
         )}
@@ -385,9 +386,9 @@ function TablaCronograma({ filas, onChange, errores }: { filas: FilaCronograma[]
                 <td><input aria-label={`Hora fila ${i + 1}`} value={f.hora} maxLength={100} placeholder="10:00 am" onChange={(e) => set(i, { hora: e.target.value })} /></td>
                 <td><input aria-label={`Lugar fila ${i + 1}`} value={f.lugar} maxLength={1000} onChange={(e) => set(i, { lugar: e.target.value })} /></td>
                 <td className="col-acciones">
-                  <button type="button" title="Subir" onClick={() => onChange(mover(filas, i, i - 1))}>↑</button>
-                  <button type="button" title="Bajar" onClick={() => onChange(mover(filas, i, i + 1))}>↓</button>
-                  <button type="button" title="Quitar fila" className="quitar" onClick={() => onChange(filas.filter((_, k) => k !== i))}>✕</button>
+                  <button type="button" title="Subir" aria-label="Subir fila" onClick={() => onChange(mover(filas, i, i - 1))}><IconoSubir /></button>
+                  <button type="button" title="Bajar" aria-label="Bajar fila" onClick={() => onChange(mover(filas, i, i + 1))}><IconoBajar /></button>
+                  <button type="button" title="Quitar fila" aria-label="Quitar fila" className="quitar" onClick={() => onChange(filas.filter((_, k) => k !== i))}><IconoCerrar tam={15} /></button>
                 </td>
               </tr>
             ))}
@@ -395,7 +396,7 @@ function TablaCronograma({ filas, onChange, errores }: { filas: FilaCronograma[]
         </table>
       </div>
       <div className="tabla-pie">
-        <button type="button" className="btn btn-chico" onClick={() => onChange([...filas, { actividad: '', fecha: '', hora: '', lugar: '' }])}>+ Agregar fila</button>
+        <button type="button" className="btn btn-chico" onClick={() => onChange([...filas, { actividad: '', fecha: '', hora: '', lugar: '' }])}><IconoMas /> Agregar fila</button>
       </div>
     </div>
   );
