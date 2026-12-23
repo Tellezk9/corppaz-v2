@@ -3,6 +3,7 @@ import { api, type Resumen } from './api';
 import { ir, mensajeError, textoPublicacion, type Avisar } from './util';
 import { fechaCierre } from '../lib/texto';
 import { marca } from './marca';
+import { Cargador } from './Cargador';
 
 type Filtro = 'todas' | 'activas' | 'inactivas';
 
@@ -104,7 +105,7 @@ export function Lista({ avisar }: { avisar: Avisar }) {
           <button className="btn" onClick={cargar}>Reintentar</button>
         </div>
       )}
-      {!filas && !error && <p className="tenue">Cargando…</p>}
+      {!filas && !error && <Cargador chico texto="Cargando convocatorias…" />}
 
       {filas && visibles.length === 0 && <div className="tarjeta vacia">No hay convocatorias en esta vista.</div>}
 

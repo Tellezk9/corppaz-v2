@@ -1,4 +1,6 @@
 ---
+import AvisoConvocatorias from "../components/AvisoConvocatorias.astro";
+
 interface Props {
   title?: string;
   description?: string;
@@ -8,6 +10,10 @@ const {
   title = "CORPPAZ — Corporación Todos por la Paz",
   description = "Proyectos que transforman vidas, fortalecen comunidades y construyen país.",
 } = Astro.props;
+
+// El aviso de convocatorias abiertas no sale donde ya se están viendo (ni en el panel).
+const ruta = Astro.url.pathname;
+const conAviso = !ruta.startsWith("/vacantes") && !ruta.startsWith("/admin");
 ---
 
 <!doctype html>
@@ -68,6 +74,7 @@ const {
   </head>
   <body>
     <slot />
+    {conAviso && <AvisoConvocatorias />}
   </body>
 </html>
 

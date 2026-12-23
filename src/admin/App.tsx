@@ -9,6 +9,7 @@ import { createRoot } from 'react-dom/client';
 import { api } from './api';
 import { mensajeError, type Aviso, type Avisar } from './util';
 import { leerMarca, marca } from './marca';
+import { Cargador } from './Cargador';
 import { Lista } from './Lista';
 import { Editor } from './Editor';
 import type { Tipo } from '../lib/admin/esquema';
@@ -65,7 +66,7 @@ function App() {
       </div>
     );
   }
-  if (!email) return <div className="pantalla-centro"><img src={marca.logo} alt="CORPPAZ" height={36} className="logo-carga" /></div>;
+  if (!email) return <Cargador />;
 
   return (
     <>

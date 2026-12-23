@@ -5,6 +5,7 @@ import { cuerpoDe, datosDe, formularioDesde, formularioNuevo, itemsDesdeTexto, t
 import { pintarVistaPrevia } from './vistaPrevia';
 import { crearSlug, LIMITES, validarConvocatoria, type DatosConvocatoria, type FilaCronograma, type Item, type Tipo } from '../lib/admin/esquema';
 import { ErrorApi } from './api';
+import { Cargador } from './Cargador';
 
 type Modo = { tipo: 'nueva'; tipoConvocatoria: Tipo } | { tipo: 'editar'; id: string } | { tipo: 'duplicar'; id: string };
 type Errores = Record<string, string>;
@@ -74,7 +75,7 @@ export function Editor({ modo, avisar }: { modo: Modo; avisar: Avisar }) {
       </div>
     );
   }
-  if (!form || !cuerpo) return <p className="tenue">Cargando…</p>;
+  if (!form || !cuerpo) return <Cargador chico texto="Cargando convocatoria…" />;
 
   const tipo = form.tipo;
   const etiqueta = (campo: string) => ETIQUETAS[tipo][campo] ?? ETIQUETAS_COMUNES[campo] ?? campo;

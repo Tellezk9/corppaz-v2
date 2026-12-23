@@ -26,7 +26,11 @@ const fuentes =
   </head>
   <body>
     <div id="app" data-logo={imagotipo.src} data-isotipo={isotipo.src}>
-      <div class="pantalla-centro"><img src={imagotipo.src} alt="CORPPAZ" height="36" class="logo-carga" /></div>
+      <div class="cargador" role="status" aria-live="polite">
+        <img src={imagotipo.src} alt="CORPPAZ" class="cargador-logo" />
+        <div class="cargador-barra" aria-hidden="true"><span></span></div>
+        <p>Cargando panel…</p>
+      </div>
     </div>
     <noscript><p class="pantalla-centro">Activa JavaScript para usar el panel.</p></noscript>
     <script>
